@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# Virtual Environment
+venv/
+.venv/
+env/
+.env/
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+.vscode/
+.vs/
+
+# OS
+.DS_Store
+Thumbs.db
+*.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Test outputs
+test_output/
+reports/
+
+# Word document backups
+~$*.docx
+
+# Project specific
+*.report.json
+*.report.html
