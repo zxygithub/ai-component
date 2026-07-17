@@ -7,12 +7,18 @@ AI 组件与技能（Skills）集合仓库。
 ```
 ai-component/
 ├── skills/                          # AI 技能集合
+│   ├── pushplus-wechat/             # Pushplus 微信推送技能
+│   │   ├── SKILL.md                 # 技能定义与使用说明
+│   │   ├── references/
+│   │   │   └── pushplus_api.md      # Pushplus API 参考文档
+│   │   └── scripts/
+│   │       └── push.py              # 微信推送脚本
 │   └── taiwan-doc-review-skill/     # 台湾交付文档质量检查技能
 │       ├── SKILL.md                 # 技能定义与检查清单
-│       ├── references/              # 参考文档
+│       ├── references/
 │       │   ├── code-and-heading-checking.md
 │       │   ├── examples.md
-│       │   └── tw-it-terms.md       # 台湾IT专业术语对照表
+│       │   └── tw-it-terms.md       # 台湾 IT 专业术语对照表
 │       └── scripts/
 │           └── check_taiwan_doc.py  # 文档质量检查脚本
 ├── README.md
@@ -20,6 +26,31 @@ ai-component/
 ```
 
 ## Skills
+
+### pushplus-wechat
+
+通过 pushplus（推送加）平台将消息推送到微信个人号或微信群。
+
+**前置条件：**
+
+1. 在 [pushplus 官网](http://www.pushplus.plus) 获取 Token
+2. 设置环境变量：`export PUSHPLUS_TOKEN="你的Token"`
+
+**使用方法：**
+
+```bash
+python skills/pushplus-wechat/scripts/push.py
+```
+
+**参数：**
+
+| 参数 | 必填 | 说明 |
+|------|------|------|
+| `title` | 否 | 消息标题，默认 "WorkBuddy 通知" |
+| `content` | 是 | 消息正文，支持纯文本、HTML、Markdown |
+| `token` | 否 | pushplus Token；未提供时读取 `PUSHPLUS_TOKEN` 环境变量 |
+| `topic` | 否 | 一对多推送场景下的 topic，默认空 |
+| `template` | 否 | 消息模板（html/txt/markdown/json），默认 `html` |
 
 ### taiwan-doc-review-skill
 
